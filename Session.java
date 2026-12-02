@@ -12,13 +12,29 @@ public class Session
     private int endTimeMinute;
     private int gameID;
 
-    public Session()
+    public Session(int gameID, int startTimeMinute, int endTimeMinute)
     {
-        
+        this.gameID = gameID;
+        this.startTimeMinute = startTimeMinute;
+        this.endTimeMinute = endTimeMinute;
+        this.minutesPlayed = endTimeMinute - startTimeMinute;
+
     }
 
-    public void sampleMethod(int y)
+    public int getGameID()
     {
-        
+        return gameID;
     }
+
+    public int getMinutesPlayed() {
+        return minutesPlayed;
+    }
+
+    public String getSessionDetails() {
+        return "Game ID: " + gameID
+        + " | Start minute: " + startTimeMinute
+        + " | End minute: " + endTimeMinute
+        + " | Minutes Played: " + minutesPlayed;
+    }
+
 }
