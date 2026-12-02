@@ -1,24 +1,24 @@
 
 import java.util.Scanner;
 /**
- 
-* Write a description of class Menu here.
+
+ * Write a description of class Menu here.
  *
  * @author (your name)
  * @version (a version number or a date)
  */
 public class Menu
 {
-    // instance variables - replace the example below with your own
-    private int x;
 
     /**
      * Constructor for objects of class Menu
      */
-    public Menu()
-    {
-        // initialise instance variables
-        x = 0;
+    private GameLibrary library = new GameLibrary();
+    private Scanner scanner = new Scanner(System.in);
+    public static void main(String[] args) {
+        Menu menu = new Menu();
+        Menu.run();
+
     }
 
     /**
@@ -27,9 +27,57 @@ public class Menu
      * @param  y  a sample parameter for a method
      * @return    the sum of x and y
      */
-    public int sampleMethod(int y)
+    public void run()
     {
-        // put your code here
-        return x + y;
+        boolean running = true;
+        while(running) {
+            printMenu();
+            int choice = new readInt("Choose an option");
+            System.out.println();
+            switch (choice) {
+                case 1:
+                    library.printLibraryDetails();
+                    break;
+                case 2:
+                    library.listAllGames();
+                    break;
+                case 3:
+                    listGamesBy();
+                    break;
+                case 4:
+                    library.listTopRated();
+                    break;
+                case 5:
+                    library.printGameDetails(readInt("Game ID: "));
+                    break;
+                case 6:
+                    rateGame();
+                    break;
+                case 7:
+                    startGameSession();
+                    break;
+                case 8:
+                    library.listSessions();
+                    break;
+                case 9:
+                    addGame();
+                    break;
+                case 0:
+                    running = false;
+                    System.out.println("Goodbye!");
+                    break;
+                default: 
+                    System.out.println("Invalid option, please choose 0-9");
+            }
+        }
     }
+    private void printMenu() {
+        
+    }
+
+
+
+
+
+
 }
