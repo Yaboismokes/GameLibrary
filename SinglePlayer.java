@@ -20,4 +20,10 @@ public class SinglePlayer extends Game
         return super.getGameDetails()
         + " | Hours to finish: " + hoursToFinish;
     }
+
+    public String toString()
+    {
+        return super.toString() + " - Single-player, " + hoursToFinish + " hours to finish";
+    }
+
 }

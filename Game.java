@@ -25,6 +25,11 @@ public class Game
         this.gameTitle = gameTitle;
     }
 
+    public Session startSession(int startTimeMinute, int endTimeMinute)
+    {
+        return new Session(ID, startTimeMinute, endTimeMinute);
+    }
+
     public void setID(int ID)
     {
         this.ID = ID;
@@ -40,18 +45,18 @@ public class Game
         + " | Game age rating: " + ageRating
         + " | Game rating: " + gameRating;
     }
-    
+
     public void calculateRating(double newRating)
     {
         gameRating = ((gameRating * numberOfRatings) + newRating) / (numberOfRatings + 1);
         numberOfRatings++;
     }
-    
+
     public void setRating(double rating)
     {
         gameRating = rating;
     }
-    
+
     public double getRating()
     {
         return gameRating;
@@ -66,19 +71,37 @@ public class Game
     {
         return gameTitle;
     }
-    
+
     public Genre getGenre()
     {
         return genre;
     }
-    
+
     public Platform getPlatform()
     {
         return platform;        
     }
-    
+
     public AgeRating getAgeRating()
     {
         return ageRating;
     }
+
+    public String toString()
+    {
+        return gameTitle + " by " + author + " (" + platform + ", " + genre + ")";
+
+    }
+
+    public boolean equals(Object other)
+    {
+        if (!(other instanceof Game)) {
+            return false;
+        }
+        Game otherGame = (Game) other;
+        return gameTitle.equals(otherGame.gameTitle)
+        && author.equals(otherGame.author)
+        && platform == otherGame.platform;
+    }
+
 }

@@ -19,6 +19,12 @@ public class MultiPlayer extends Game
     {
         return super.getGameDetails()
         + " | Max Players: " + maxPlayers;
-        
+
     }
+
+    public String toString()
+    {
+        return super.toString() + " - Multiplayer, up to " + maxPlayers + " players";
+    }
+
 }
