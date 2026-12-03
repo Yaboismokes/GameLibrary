@@ -82,11 +82,10 @@ public class Menu
         System.out.println("5. Print game details");
         System.out.println("6. Rate a game");
         System.out.println("7. Start a game session");
-        System.out.println("8. Print gamr session log");
+        System.out.println("8. Print game session log");
         System.out.println("9. Add your own game");
         System.out.println("0. EXIT");
         System.out.println("====================================");
-
     }
 
     private void listGamesBy()

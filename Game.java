@@ -90,7 +90,6 @@ public class Game
     public String toString()
     {
         return gameTitle + " by " + author + " (" + platform + ", " + genre + ")";
-
     }
 
     public boolean equals(Object other)

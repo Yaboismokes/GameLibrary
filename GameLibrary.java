@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class GameLibrary
 {
     private ArrayList<Game> games = new ArrayList<>();
-    private ArrayList<Session> sessions = new ArrayList<>();
+    public ArrayList<Session> sessions = new ArrayList<>();
     private final String LIBRARY_AUTHORS = "Library made by: Asher L. and Herbert C.";
     private final String LIBRARY_CREATION_DATE = "Library created on November 25th, 2026.";
     private final String LIBRARY_COMPLETION_DATE = "Library released for use on December xth, 2026.";
@@ -27,7 +27,6 @@ public class GameLibrary
         Game newGame = new SinglePlayer(author, platform, genre, ageRating, gameTitle, hoursToFinish);
         newGame.setID(games.size() + 1);
         games.add(newGame);
-
     }
 
     public void addMultiPlayerGame(String author, Platform platform, Genre genre, AgeRating ageRating, String gameTitle, int maxPlayers)
@@ -44,14 +43,15 @@ public class GameLibrary
         System.out.println(LIBRARY_COMPLETION_DATE);
     }
 
-    public void printGameDetails(int ID)
+    public boolean printGameDetails(int ID)
     {
         Game game = findGameByID(ID);
         if (game == null) {
             System.out.println("No game was found with ID " + ID);
-            return;
+            return false;
         } else { 
             System.out.println(game.getGameDetails());
+            return true;
         }
     }
 
@@ -65,25 +65,26 @@ public class GameLibrary
         return null;
     }
 
-    public void listAllGames()
+    public boolean listAllGames()
     {
         if (games.isEmpty()) {
             System.out.println("No games in the library.");
-            return;
+            return false;
         } else {
             System.out.println("----- All Games -----");
             for (Game game: games) {
                 System.out.println(game.getID() + ". " + game.getTitle());
             }
+            return true;
         }
     }
 
-    public void listAllGamesByGenre(Genre genre)
+    public boolean listAllGamesByGenre(Genre genre)
     {
         boolean found = false;
         if (games.isEmpty()) {
             System.out.println("No games in the library.");
-            return;
+            return false;
         } else {
             System.out.println("----- All " + genre + " Games -----");
             for (Game game: games) {
@@ -94,7 +95,9 @@ public class GameLibrary
             }
             if (!found) {
                 System.out.println("No games in the library of this genre.");
+                return false;
             }
+            return true;
         }
     }
 
@@ -138,18 +141,20 @@ public class GameLibrary
         }
     }
 
-    public void rateGame(int ID, double rating)
+    public boolean rateGame(int ID, double rating)
     {
         if (rating < 1 || rating > 10) {
             System.out.println("Rating must be between 1 and 10 inclusive.");
-            return;
+            return false;
         }
         Game ratedGame = findGameByID(ID);
         if (ratedGame == null) {
             System.out.println("No game found with ID " + ID);
+            return false;
         } else {
             ratedGame.calculateRating(rating);
             System.out.println("Rating successful. New average rating for " + ratedGame.getTitle() + " is: " + ratedGame.getRating());
+            return true;
         }
     }
 
@@ -225,32 +230,35 @@ public class GameLibrary
         }
     }
 
-    public void listSessions()
+    public boolean listSessions()
     {
         if (sessions.isEmpty()) {
             System.out.println("No sessions have been logged yet.");
-            return;
-        }
-        System.out.println("----- All Sessions -----");
-        for (Session session : sessions) {
-            System.out.println(session.getSessionDetails());
+            return false;
+        } else {
+            System.out.println("----- All Sessions -----");
+            for (Session session : sessions) {
+                System.out.println(session.getSessionDetails());
+            }
+            return true;
         }
     }
 
-    public void printTotalMinutesPlayed(int ID)
+    public boolean printTotalMinutesPlayed(int ID)
     {
         Game game = findGameByID(ID);
         if (game == null) {
             System.out.println("No game found with ID " + ID);
-            return;
-        }
-        int total = 0;
-        for (Session session : sessions) {
-            if (session.getGameID() == ID) {
-                total += session.getMinutesPlayed();
+            return false;
+        } else { 
+            int total = 0;
+            for (Session session : sessions) {
+                if (session.getGameID() == ID) {
+                    total += session.getMinutesPlayed();
+                }
             }
+            System.out.println("Total time played for " + game.getTitle() + ": " + total + " minutes.");
+            return true;
         }
-        System.out.println("Total time played for " + game.getTitle() + ": " + total + " minutes.");
     }
-
 }
