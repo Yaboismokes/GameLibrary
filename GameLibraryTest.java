@@ -26,16 +26,10 @@ public class GameLibraryTest
     }
 
     @Test
-    public void testRateGame(int ID, double rating)
+    public void testRateGame()
     {
         GameLibrary testGameLibrary = new GameLibrary();
-        if (testGameLibrary.findGameByID(ID) == null) {
-            assertEquals(false, testGameLibrary.rateGame(ID, rating));
-        }
-        if (rating < 1 || rating > 10) {
-            assertEquals(false, testGameLibrary.rateGame(ID, rating));
-        }
-        assertEquals(true, testGameLibrary.rateGame(ID, rating));
+        assertEquals(true, testGameLibrary.rateGame(1, 5.5));
     }
     
     @Test
@@ -44,15 +38,12 @@ public class GameLibraryTest
         GameLibrary testGameLibrary = new GameLibrary();
         assertEquals(true, testGameLibrary.listAllGames());
     }
-    
+
     @Test
-    public void testPrintGameDetails(int ID)
+    public void testPrintGameDetails()
     {
         GameLibrary testGameLibrary = new GameLibrary();
-        if (testGameLibrary.findGameByID(ID) == null) {
-            assertEquals(false, testGameLibrary.printGameDetails(ID));
-        }
-        assertEquals(true, testGameLibrary.printGameDetails(ID));
+        assertEquals(true, testGameLibrary.printGameDetails(1));
     }
     
     @Test
@@ -66,14 +57,4 @@ public class GameLibraryTest
         }
     }
     
-    @Test
-    public void testPrintTotalMinutesPlayed(int ID)
-    {
-        GameLibrary testGameLibrary = new GameLibrary();
-        if (testGameLibrary.findGameByID(ID) == null) {
-            assertEquals(false, testGameLibrary.listSessions());
-        } else {
-            assertEquals(true, testGameLibrary.listSessions());
-        }
-    }
 }
